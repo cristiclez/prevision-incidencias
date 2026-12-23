@@ -42,4 +42,4 @@ python -m pytest
 - Las diferencias entre modelos son pequeñas: no demuestran cuál es mejor.
 - Los resultados dependen de cómo se han simulado los datos. No describen a ninguna empresa.
 
-Desarrollado con ayuda de IA.
+La idea y el método parten de un modelo de previsión que desarrollé antes. El código de esta versión está desarrollado con ayuda de IA.

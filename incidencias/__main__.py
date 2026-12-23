@@ -15,30 +15,42 @@ from .plantilla import Supuestos, evaluar, tecnicos
 
 SEMILLA, PRUEBA = 2026, 24
 
+# Colores de la web: fondo oscuro, azul y amarillo.
+ESTILO = {
+    "figure.facecolor": "#0e1318", "axes.facecolor": "#0e1318", "savefig.facecolor": "#0e1318",
+    "text.color": "#f2f5f7", "axes.labelcolor": "#a6b3bd", "axes.edgecolor": "#2d3841",
+    "xtick.color": "#a6b3bd", "ytick.color": "#a6b3bd", "grid.color": "#2d3841",
+    "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
+    "font.size": 11, "axes.titlesize": 13, "axes.titleweight": "bold", "axes.titlelocation": "left",
+    "legend.frameon": False,
+}
+BLANCO, AZUL, AMARILLO, GRIS = "#f2f5f7", "#93a4ff", "#ffd84a", "#a6b3bd"
+
 
 def dibujar(real, caminos, plan, destino: Path) -> None:
+    plt.rcParams.update(ESTILO)
     s = Supuestos()
     corte = len(real) - PRUEBA
     meses = np.arange(1, len(real) + 1)
     bajo, medio, alto = np.percentile(caminos, [10, 50, 90], axis=0) * s.volumen / 100
     fig, eje = plt.subplots(figsize=(10, 4.6), layout="constrained")
     eje.fill_between(
-        meses[corte:], bajo, alto, color="#2436e0", alpha=0.18, lw=0, label="Banda del 80 %"
+        meses[corte:], bajo, alto, color=AZUL, alpha=0.25, lw=0, label="Banda del 80 %"
     )
-    eje.plot(meses[corte:], medio, color="#2436e0", lw=2, label="Previsión mediana")
-    eje.plot(meses, real * s.volumen / 100, color="#1b1f24", lw=1.6, label="Incidencias simuladas")
+    eje.plot(meses[corte:], medio, color=AZUL, lw=2, label="Previsión mediana")
+    eje.plot(meses, real * s.volumen / 100, color=BLANCO, lw=1.6, label="Incidencias simuladas")
     eje.step(
         meses[corte:],
         plan * s.por_tecnico,
         where="mid",
-        color="#c2570c",
+        color=AMARILLO,
         lw=2,
         label="Capacidad contratada (percentil 80)",
     )
-    eje.axvline(corte + 0.5, color="#8a929c", ls=":")
+    eje.axvline(corte + 0.5, color=GRIS, ls=":")
     eje.set(xlabel="Mes", ylabel="Incidencias al mes", ylim=(0, None))
-    eje.spines[["top", "right"]].set_visible(False)
-    eje.legend(frameon=False, loc="lower right", ncols=2)
+    eje.legend(loc="lower left", ncols=2)
     destino.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(destino, dpi=130)
     plt.close(fig)

@@ -1,5 +1,7 @@
 # Previsión de incidencias
 
+**[Pruébalo en mi web](https://cristinagonzalez.vercel.app/proyectos/incidencias)**
+
 **¿Cuántos técnicos hacen falta para atender las incidencias de los próximos dos años?**
 
 Caso práctico en Python para una empresa de servicios que crece. Prevé la demanda, mide cuánto se equivoca y la convierte en una decisión de plantilla. **Todos los datos son simulados.**
